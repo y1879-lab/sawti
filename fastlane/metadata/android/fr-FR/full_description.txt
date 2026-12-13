@@ -1,0 +1,14 @@
+<p><b>Sawti (صوتي, « ma voix »)</b> aide une personne qui a perdu la parole après une maladie (AVC, SLA, aphasie, laryngectomie…) à communiquer avec ses proches <b>en dialecte tunisien</b>.</p>
+<p>🇹🇳 Conçue pour les utilisateurs tunisiens, d’où les expressions en dialecte tunisien.</p>
+<p>On touche une image : la tablette ou le téléphone prononce la phrase en tunisien, avec une voix masculine naturelle intégrée. Fonctionne <b>entièrement hors ligne</b>, sans compte et sans publicité.</p>
+<ul>
+<li>Grands boutons <b>إيه (Oui)</b> et <b>لا (Non)</b> toujours visibles en bas de l'écran</li>
+<li>Thèmes : besoins urgents, douleur, manger et boire, émotions, famille, confort et soins, activités, réponses rapides, salutations</li>
+<li>Carte de la douleur détaillée (visage, torse, membres) avec 5 niveaux d'intensité</li>
+<li>Bouton SOS avec alarme</li>
+<li>Famille personnalisable : prénoms, photos, phrases</li>
+<li>Mode aidant : ajout de phrases, photos, enregistrement de la voix d'un proche</li>
+<li>Accessibilité : balayage par contacteur, sélection par survol prolongé, raccourcis clavier (Chromebook)</li>
+<li>Interface en tunisien avec traduction française</li>
+</ul>
+<p>Aucune donnée n'est envoyée : tout reste sur l'appareil.</p>

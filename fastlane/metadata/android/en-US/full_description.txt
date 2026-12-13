@@ -1,0 +1,12 @@
+<p><b>Sawti (صوتي, "my voice")</b> is an augmentative and alternative communication (AAC) app for people who lost their speech after an illness, in <b>Tunisian Arabic (Derja)</b>.</p>
+<p>🇹🇳 Designed for Tunisian users, hence the Tunisian dialect expressions.</p>
+<p>Tap a picture and the device speaks the sentence in Tunisian with a built-in natural male voice. Works <b>fully offline</b>, no account, no ads.</p>
+<ul>
+<li>Large Yes / No buttons always visible</li>
+<li>Themes: urgent needs, pain, food, emotions, family, care, activities, quick replies, greetings</li>
+<li>Detailed pain body map with 5 intensity levels</li>
+<li>SOS alarm button</li>
+<li>Caregiver mode: custom phrases, photos, record a relative's voice</li>
+<li>Switch scanning, dwell selection, keyboard shortcuts</li>
+</ul>
+<p>No data leaves the device.</p>

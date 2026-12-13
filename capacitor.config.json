@@ -1,0 +1,7 @@
+{
+  "appId": "tn.sawti.app",
+  "appName": "Sawti",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}
