@@ -11,3 +11,4 @@
 <li>Interface en tunisien avec traduction française</li>
 </ul>
 <p>Aucune donnée n'est envoyée : tout reste sur l'appareil.</p>
+<p>Code source sous licence GPL-3.0-or-later. Les fichiers audio en arabe tunisien (voix « Hamdi », générée avec ElevenLabs – https://elevenlabs.io) sont exclus de la licence GPL et soumis aux conditions d’utilisation d’ElevenLabs (usage non commercial, attribution).</p>

@@ -9,3 +9,4 @@
 <li>Switch scanning, dwell selection, keyboard shortcuts</li>
 </ul>
 <p>No data leaves the device.</p>
+<p>Source code licensed under GPL-3.0-or-later. The Tunisian Arabic audio files (voice "Hamdi", generated with ElevenLabs – https://elevenlabs.io) are excluded from the GPL and subject to ElevenLabs' Terms of Use (non-commercial use, attribution).</p>

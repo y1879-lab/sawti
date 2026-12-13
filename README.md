@@ -69,14 +69,32 @@ Compatible Android 6.0 et plus récent.
 
 ## Licence et crédits
 
-Sawti est un **logiciel libre** distribué sous licence **GNU GPL v3 ou ultérieure** (voir [`LICENSE`](LICENSE)).
+Le code source de Sawti est distribué sous licence GNU General Public License v3.0 ou ultérieure (GPL-3.0-or-later).
+
+### Fichiers audio
+
+Les fichiers audio en arabe tunisien ont été générés avec la voix « Hamdi » fournie par ElevenLabs, dans le cadre de son offre gratuite.
+
+Ces fichiers audio sont exclus de la licence GPL. Leur utilisation est soumise aux conditions d’utilisation d’ElevenLabs, notamment l’usage non commercial et l’obligation d’attribution.
+
+Voix générée avec ElevenLabs — https://elevenlabs.io
 
 © 2026 Yaniss KERDEL — yaniss.kerdel@gmail.com
-
-Voix : « Hamdi » (ElevenLabs).
 
 ---
 
 ## English summary
 
-**Sawti** (“my voice”) is a free, offline **AAC (augmentative and alternative communication)** app for people who can no longer speak (stroke, aphasia, ALS, laryngectomy…) and who speak **Tunisian Arabic (Derja)** only. Tap a picture and the device speaks the sentence in Tunisian with a built-in natural voice; large **Yes / No** buttons are always on screen. Includes a detailed pain body map, SOS alarm, family photos and names, caregiver mode with voice recording, switch scanning and dwell selection. No account, no ads, no data ever leaves the device. Licensed under GPL-3.0-or-later.
+**Sawti** (“my voice”) is a free, offline **AAC (augmentative and alternative communication)** app for people who can no longer speak (stroke, aphasia, ALS, laryngectomy…) and who speak **Tunisian Arabic (Derja)** only. Tap a picture and the device speaks the sentence in Tunisian with a built-in natural voice; large **Yes / No** buttons are always on screen. Includes a detailed pain body map, SOS alarm, family photos and names, caregiver mode with voice recording, switch scanning and dwell selection. No account, no ads, no data ever leaves the device. The source code is licensed under GPL-3.0-or-later; the Tunisian audio files are excluded (see below).
+
+## License and credits
+
+The source code of Sawti is licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
+
+### Audio assets
+
+The Tunisian Arabic audio files were generated using the Hamdi voice provided by ElevenLabs under its free plan.
+
+These audio files are excluded from the GPL license. Their use is subject to ElevenLabs' Terms of Use, including non-commercial use and attribution requirements.
+
+Voice generated with ElevenLabs — https://elevenlabs.io

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar-TN" dir="rtl">
 <head>
-<!-- Sawti (صوتي) – Copyright (C) 2026 Yaniss KERDEL <yaniss.kerdel@gmail.com> – Licence GPL-3.0-or-later (voir LICENSE) -->
+<!-- Sawti (صوتي) – Copyright (C) 2026 Yaniss KERDEL <yaniss.kerdel@gmail.com> – Code : GPL-3.0-or-later (voir LICENSE). Audio (voix Hamdi, ElevenLabs) exclu de la GPL : conditions ElevenLabs, usage non commercial, attribution. -->
 <meta charset="utf-8">
 <title>صوتي</title>
 <meta name="claude:search" content="Application de communication alternative pour une personne privée de parole qui parle le dialecte tunisien. On touche une tuile illustrée classée par thème (besoins, douleur, repas, famille, soins) pour que l'appareil dise la phrase à voix haute ; de grands boutons oui et non restent en bas. Tableau de communication CAA type Proloquo2Go ou Cboard, avec carte de la douleur, bouton SOS et mode aidant.">
@@ -862,7 +862,7 @@ function cgAccess(p){
 }
 const FLAG_TN='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="22" height="15" role="img" aria-label="Tunisie" style="vertical-align:middle;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"><rect width="60" height="40" fill="#E70013"/><circle cx="30" cy="20" r="10" fill="#fff"/><circle cx="30" cy="20" r="7.5" fill="#E70013"/><circle cx="32" cy="20" r="6" fill="#fff"/><polygon fill="#E70013" points="35.6,20.0 32.7,20.9 32.7,24.0 30.9,21.5 28.0,22.5 29.8,20.0 28.0,17.5 30.9,18.5 32.7,16.0 32.7,19.1"/></svg>';
 function flagEl(w){const sp=h('span',{class:'flag-tn',title:'Tunisie',style:'display:inline-flex;margin-inline-start:6px;opacity:.85'});sp.innerHTML=FLAG_TN;if(w){const g=sp.firstChild;g.setAttribute('width',w);g.setAttribute('height',Math.round(w*2/3))}return sp}
-function cgAbout(p){const s=h('div',{class:'sec',dir:'ltr',style:'text-align:left'},h('h3',null,'À propos'));const L=t=>h('div',{style:'line-height:1.7'},t);s.append(h('div',{style:'font-weight:700;display:flex;align-items:center;gap:6px'},'Sawti',flagEl(22)),L('Conçue pour les utilisateurs tunisiens, d’où les expressions en dialecte tunisien.'),L('Version 1.0 – 13/12/2026'),L('© 2026 Yaniss KERDEL'),L('Développeur'),L('Logiciel libre – licence GNU GPL v3 ou ultérieure'),L('Email : yaniss.kerdel@gmail.com'));p.append(s)}
+function cgAbout(p){const s=h('div',{class:'sec',dir:'ltr',style:'text-align:left'},h('h3',null,'À propos'));const L=t=>h('div',{style:'line-height:1.7'},t);s.append(h('div',{style:'font-weight:700;display:flex;align-items:center;gap:6px'},'Sawti',flagEl(22)),L('Conçue pour les utilisateurs tunisiens, d’où les expressions en dialecte tunisien.'),L('Version 1.0 – 13/12/2026'),L('© 2026 Yaniss KERDEL'),L('Développeur'),L('Code source : licence GNU GPL v3 ou ultérieure'),L('Fichiers audio : voix « Hamdi » générée avec ElevenLabs (offre gratuite), exclus de la licence GPL – usage non commercial, attribution obligatoire. Voix générée avec ElevenLabs – elevenlabs.io'),L('Email : yaniss.kerdel@gmail.com'));p.append(s)}
 function cgData(p){
  const s=h('div',{class:'sec'},H3(T('النسخة الاحتياطية / نقل من التلفون للكروموبوك','Sauvegarde / synchronisation téléphone ↔ Chromebook')),PP(T('ملفّ JSON فيه الجمل والتصاور والإعدادات والتسجيلات. كل شي يبقى في الجهاز: ما يتبعث شي للأنترنات.','Le fichier JSON contient phrases, photos, réglages et enregistrements vocaux. Tout reste sur l’appareil : rien n’est envoyé sur Internet.'),'margin:0;font-size:14px'));
  const imp=h('input',{type:'file',accept:'.json,application/json',style:'display:none'});

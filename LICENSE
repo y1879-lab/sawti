@@ -6,6 +6,8 @@ selon les termes de la GNU General Public License telle que publiée par la
 Free Software Foundation, version 3 de la licence ou (à votre choix) toute version ultérieure.
 Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE GARANTIE.
 
+EXCEPTION – Fichiers audio / Audio assets : les fichiers audio en arabe tunisien (voix « Hamdi », générée avec ElevenLabs, offre gratuite), y compris ceux intégrés dans www/index.html, sont EXCLUS de la présente licence GPL. Leur utilisation est soumise aux conditions d'utilisation d'ElevenLabs (usage non commercial, attribution obligatoire). The Tunisian Arabic audio files are excluded from the GPL license; their use is subject to ElevenLabs' Terms of Use, including non-commercial use and attribution requirements. Voice generated with ElevenLabs — https://elevenlabs.io
+
 ======================================================================
 
 GNU GENERAL PUBLIC LICENSE

@@ -1,0 +1,34 @@
+AntiFeatures:
+  NonFreeAssets:
+    en-US: The Tunisian Arabic audio files (voice "Hamdi", generated with ElevenLabs under its free plan) are excluded from the GPL and subject to ElevenLabs' Terms of Use (non-commercial use, attribution required).
+
+Categories:
+  - Sports & Health
+License: GPL-3.0-or-later
+AuthorName: Yaniss KERDEL
+AuthorEmail: yaniss.kerdel@gmail.com
+SourceCode: https://github.com/y1879-lab/sawti
+IssueTracker: https://github.com/y1879-lab/sawti/issues
+
+AutoName: صوتي
+
+RepoType: git
+Repo: https://github.com/y1879-lab/sawti.git
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 1
+    commit: v1.0
+    subdir: android/app
+    sudo:
+      - apt-get update
+      - apt-get install -y npm
+    init: cd ../.. && npm ci
+    gradle:
+      - yes
+    prebuild: cd ../.. && npx cap sync android
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 1
