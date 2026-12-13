@@ -1,5 +1,4 @@
 <p><b>Sawti (صوتي, « ma voix »)</b> aide une personne qui a perdu la parole après une maladie (AVC, SLA, aphasie, laryngectomie…) à communiquer avec ses proches <b>en dialecte tunisien</b>.</p>
-<p>🇹🇳 Conçue pour les utilisateurs tunisiens, d’où les expressions en dialecte tunisien.</p>
 <p>On touche une image : la tablette ou le téléphone prononce la phrase en tunisien, avec une voix masculine naturelle intégrée. Fonctionne <b>entièrement hors ligne</b>, sans compte et sans publicité.</p>
 <ul>
 <li>Grands boutons <b>إيه (Oui)</b> et <b>لا (Non)</b> toujours visibles en bas de l'écran</li>

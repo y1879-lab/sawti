@@ -1,76 +1,82 @@
 # Sawti – صوتي
 
-> 🇹🇳 Conçue pour les utilisateurs tunisiens, d’où les expressions en dialecte tunisien.
+**Sawti** (صوتي, « ma voix ») est une application gratuite de **communication alternative et améliorée (CAA)**. Elle permet à une personne qui **ne peut plus parler** de dire ce dont elle a besoin à ses proches et aux soignants, **en dialecte tunisien (darja)**.
 
-Application de communication alternative et améliorée (CAA) pour une personne qui a perdu la parole et ne parle que le **tunisien (darja)**. On touche une tuile, l'appareil dit la phrase. Fonctionne **hors ligne**, aucune donnée n'est envoyée sur Internet.
+---
 
-- `www/index.html` : toute l'application (un seul fichier, publiable tel quel comme page web)
-- Android : APK via Capacitor ; Chromebook : application web installable (PWA)
+## À qui s’adresse Sawti ?
 
-## Important : la voix
+- Aux personnes qui ont **perdu la parole** après une maladie ou un accident : AVC, aphasie, maladie de Charcot (SLA), laryngectomie, trachéotomie, maladie neurologique, fin de vie…
+- Aux personnes **âgées** ou **fatiguées** pour qui parler est devenu difficile.
+- À leur **famille**, aux **aidants** et aux **soignants** (à domicile, à l’hôpital, en EHPAD), qui ne comprennent pas toujours ce que la personne veut dire.
 
-Les voix de synthèse arabes parlent un arabe plus formel que le tunisien. Pour un vrai accent tunisien :
-1. Ouvrir ⚙️ (appui long 2 s) → **Phrases** → bouton 🎙 sur chaque phrase : un proche enregistre sa voix.
-2. Sinon, l'appli utilise la synthèse vocale (Android : moteur Google avec données **Arabe** installées ; Chromebook : Paramètres → Accessibilité → Synthèse vocale → Voix).
+Sawti a été pensée pour une personne qui **ne parle que le tunisien** : toutes les phrases sont écrites et prononcées en darja, avec une traduction française en petit pour les soignants qui ne parlent pas l’arabe.
 
-### Voix intégrée « Hamdi » (par défaut, sans clé ni réglage)
+## Comment ça marche ?
 
-L'appli embarque `www/voix/sawti_voix_hamdi.mp3` (voix tunisienne Hamdi générée avec ElevenLabs) : un seul fichier MP3 contenant les 167 phrases par défaut, découpé par les repères temps intégrés à `index.html`. L'en-tête affiche « 🔊 Hamdi (intégrée) ». Si le fichier est absent ou ne charge pas, l'appli retombe silencieusement sur les autres voix. Le fichier est mis en cache par le service worker (hors ligne).
+1. La personne **touche une image** (ou la sélectionne avec un contacteur, un pointage de tête ou du regard).
+2. La tablette ou le téléphone **prononce la phrase à voix haute en tunisien**, avec une voix masculine naturelle intégrée.
+3. Les grands boutons **إيه (Oui)** et **لا (Non)** restent **toujours visibles** en bas de l’écran pour répondre à n’importe quelle question.
 
-Crédits : voix « Hamdi » et synthèse par ElevenLabs (https://elevenlabs.io).
+Aucune lecture, aucune écriture, aucun réglage n’est nécessaire pour la personne : un seul toucher suffit.
 
-Priorité : enregistrement d'un proche > voix Hamdi intégrée > cache/API ElevenLabs > synthèse de l'appareil. Les phrases non présentes dans le MP3 (texte modifié par l'aidant) passent aux voix suivantes.
+## Ce que contient l’application
 
-### Voix tunisienne ElevenLabs (optionnelle, avec clé personnelle)
+| Thème | Exemples |
+|---|---|
+| 🆘 Urgent / besoins | toilettes, médicament, envie de vomir, soif, faim, froid, chaud, aide, médecin |
+| 🩹 Douleur | carte du corps détaillée (visage, yeux, dents, mâchoire, cœur, poumons, ventre, dos, membres…) avec 5 niveaux d’intensité |
+| 🍽️ Manger et boire | eau, thé, café, repas, « j’ai fini »… |
+| 😊 Émotions | content, triste, peur, fatigué, seul… |
+| 👨‍👩‍👧 Famille | prénoms et photos des proches, « je veux voir… », « où est… ? », « je t’aime » |
+| 🛏️ Confort et soins | position, couverture, lumière, douche, lunettes… |
+| 📺 Activités | télé, radio, Coran, prière, sortir… |
+| 💬 Réponses rapides | je ne sais pas, plus tard, répète, merci, attends… |
+| 👋 Salutations | bonjour, bonsoir, bienvenue… |
 
-Priorité : enregistrement d'un proche > voix Hamdi intégrée > voix ElevenLabs (cache, sinon génération en ligne) > synthèse de l'appareil.
-1. Mode aidant → **Voix** → « Voix tunisienne (ElevenLabs) » : coller la clé API (https://elevenlabs.io/app/settings/api-keys), choisir la voix (Hamdi par défaut) et le modèle (`eleven_v3`).
-2. **Tester**, puis **Générer toutes les phrases** : l'appli affiche le nombre de caractères à générer avant de lancer, puis garde chaque MP3 sur l'appareil (lecture instantanée, hors ligne). La génération est reprenable ; les phrases ajoutées ou modifiées sont générées à la volée la première fois.
-3. **Coût indicatif** : facturation au nombre de caractères (environ 2 000 à 3 000 caractères pour l'ensemble des phrases par défaut ; voir l'estimation affichée). 
-4. Programme gratuit **ElevenLabs Impact Program** pour les personnes atteintes de SLA ou de maladies neurologiques : https://elevenlabs.io/impact-program
-5. La clé reste dans le stockage local de l'appareil et n'est jamais incluse dans l'export JSON. Seul le texte des phrases est envoyé à ElevenLabs lors de la génération.
+**Et aussi :**
+- 🚨 **Bouton SOS** (نجدة) : alarme sonore et écran clignotant pour appeler à l’aide.
+- 🕐 **Suggestions selon l’heure** (petit-déjeuner le matin, dormir le soir…).
+- ❓ **Mode « un proche pose une question »** : la question s’affiche en grand, la personne répond oui ou non.
+- 🧩 **Construction de phrases** en enchaînant plusieurs images.
+- 📋 **Journal** horodaté des demandes, exportable pour le médecin.
+- ⚙️ **Mode aidant** (appui long 2 s) : ajouter ou modifier des phrases, des photos, les prénoms de la famille, **enregistrer la voix d’un proche** pour chaque phrase.
+- ♿ **Accessibilité** : très grandes cibles, balayage par contacteur, sélection par survol prolongé, raccourcis clavier (Chromebook), contraste élevé, mode sombre.
 
-Un message clair s'affiche si aucune voix arabe n'est trouvée. L'onglet **Voix** du mode aidant montre l'état.
+## Vie privée
 
-## Installer sur Chromebook (PWA)
+- Fonctionne **100 % hors ligne**.
+- **Aucune donnée n’est envoyée** sur Internet : phrases, photos, enregistrements et journal restent sur l’appareil.
+- **Aucun compte, aucune publicité, aucun traceur.**
 
-1. Publier le dossier `www/` sur un hébergement HTTPS gratuit (GitHub Pages, Netlify, Cloudflare Pages…). L'URL doit être en `https://`.
-2. Ouvrir l'URL dans Chrome sur le Chromebook.
-3. Cliquer sur l'icône **Installer** dans la barre d'adresse (ou menu ⋮ → *Caster, enregistrer et partager* → **Installer Sawti**).
-4. L'appli s'ouvre comme une application et fonctionne ensuite hors ligne.
+## Installation
 
-Pour tester en local : `npx http-server www -p 8080` puis http://localhost:8080.
+- **Android** : installer l’APK (version publiée dans les *Releases* de ce dépôt ; publication F-Droid en cours).
+- **Chromebook / ordinateur** : ouvrir `www/index.html` dans Chrome, ou l’héberger en HTTPS puis « Installer l’application ».
 
-## Obtenir l'APK (Android)
+Compatible Android 6.0 et plus récent.
 
-1. Créer un dépôt GitHub et y envoyer ce dossier.
-2. Onglet **Actions** → workflow **Build APK** (il se lance à chaque push, ou bouton *Run workflow*).
-3. Quand il est vert, ouvrir l'exécution → section **Artifacts** → télécharger **Sawti-debug-apk**, dézipper.
-4. Copier `app-debug.apk` sur le téléphone/la tablette et l'ouvrir (autoriser « sources inconnues »).
-5. Au premier enregistrement, accepter l'autorisation du microphone.
+## Pour les développeurs
 
-Build local (avec Android SDK + Java 17) : `npm install && npx cap add android && npx cap sync && cd android && ./gradlew assembleDebug`. N'oubliez pas d'ajouter `RECORD_AUDIO` et `MODIFY_AUDIO_SETTINGS` dans `AndroidManifest.xml` (le workflow le fait).
+- `www/index.html` : toute l’application (un seul fichier HTML/CSS/JS, voix intégrée).
+- Emballage Android avec [Capacitor](https://capacitorjs.com) :
+  ```
+  npm ci
+  npx cap sync android
+  cd android && ./gradlew assembleRelease
+  ```
+- Métadonnées F-Droid / stores : `fastlane/metadata/android/`.
 
-## Alternative sans code : PWABuilder
+## Licence et crédits
 
-1. Publier `www/` en HTTPS (voir ci-dessus).
-2. Aller sur https://www.pwabuilder.com, coller l'URL, *Start*.
-3. *Package for stores* → **Android** → télécharger le paquet (APK/AAB).
-Attention : dans ce mode, la synthèse vocale passe par le navigateur Android (peu fiable pour l'arabe) ; les **enregistrements** d'un proche restent la meilleure option.
-
-## Utilisation rapide
-
-- Accueil : thèmes colorés ; suggestions « Maintenant » selon l'heure.
-- Barre du bas toujours visible : **إيه (oui)** et **لا (non)**, plus 🏠 accueil.
-- **SOS** : alarme sonore + écran qui clignote + « عاونوني! » ; toucher l'écran pour arrêter.
-- 🧩 construire une phrase ; 💬 un proche pose une question ; 📋 journal (export CSV pour le médecin).
-- ⚙️ (appui long 2 s) : mode aidant (phrases, photos, voix, famille, affichage, accès, export/import JSON pour synchroniser téléphone ↔ Chromebook).
-- Clavier : O/Y = oui, N = non, Échap = accueil, 1–9 = tuiles. Balayage : Espace = avancer, Entrée = valider.
-
-## Licence
-
-Sawti est un logiciel libre distribué sous licence **GNU GPL v3 ou ultérieure** (voir `LICENSE`).
+Sawti est un **logiciel libre** distribué sous licence **GNU GPL v3 ou ultérieure** (voir [`LICENSE`](LICENSE)).
 
 © 2026 Yaniss KERDEL — yaniss.kerdel@gmail.com
 
-Voix : Hamdi (ElevenLabs) — vérifier les conditions de redistribution des audios avant publication.
+Voix : « Hamdi » (ElevenLabs).
+
+---
+
+## English summary
+
+**Sawti** (“my voice”) is a free, offline **AAC (augmentative and alternative communication)** app for people who can no longer speak (stroke, aphasia, ALS, laryngectomy…) and who speak **Tunisian Arabic (Derja)** only. Tap a picture and the device speaks the sentence in Tunisian with a built-in natural voice; large **Yes / No** buttons are always on screen. Includes a detailed pain body map, SOS alarm, family photos and names, caregiver mode with voice recording, switch scanning and dwell selection. No account, no ads, no data ever leaves the device. Licensed under GPL-3.0-or-later.
