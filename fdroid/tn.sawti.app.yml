@@ -3,7 +3,7 @@ AntiFeatures:
     en-US: The Tunisian Arabic audio files (voice "Hamdi", generated with ElevenLabs under its free plan) are excluded from the GPL and subject to ElevenLabs' Terms of Use (non-commercial use, attribution required).
 
 Categories:
-  - Sports & Health
+  - Text to Speech
 License: GPL-3.0-or-later
 AuthorName: Yaniss KERDEL
 AuthorEmail: yaniss.kerdel@gmail.com
