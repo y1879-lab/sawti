@@ -176,6 +176,8 @@ details summary{cursor:pointer;font-weight:700}
 .pain .hint .bi{align-items:center}.pain .hint .bi i{font-size:13px}
 .yn:focus-visible{outline:4px solid #ffd600}
 @media (max-width:520px){#vind{font-size:0!important}#vind::before{content:'🔊';font-size:18px}.pain .ptitle .bi b{font-size:18px}.pain .navrow .bi b{font-size:14px}.hm .bi i{display:none}.ib.back .bi i{display:none}.pain .lvl .bi b{font-size:19px}.pain .lvl .e{font-size:32px}}
+/* English companion labels retain the Arabic text and speech. */
+.en-yn{font-size:clamp(12px,2vw,23px);font-weight:700;direction:ltr}.en-labels .yn{flex-wrap:wrap}.en-labels .yn .en-yn{flex-basis:100%;text-align:center;line-height:1}.en-labels .sugg .tile{flex-direction:column;gap:2px}.en-labels .sugg .tile .fr{display:block;font-size:clamp(10px,1.5vw,15px)}.en-labels .sugg .tile .ico{font-size:22px}.en-labels .hm .bi i,.en-labels .ib.back .bi i{display:initial}
 </style>
 </head>
 <body>
@@ -198,10 +200,10 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const pad=n=>String(n).padStart(2,'0');
 const fmtT=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())};
 const fmtD=t=>{const d=new Date(t);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()};
-const bi=(ar,fr,cls)=>h('span',{class:'bi'+(cls?' '+cls:'')},h('b',{lang:'ar-TN',text:ar}),fr?h('i',{text:fr}):null);
+const bi=(ar,fr,cls)=>h('span',{class:'bi'+(cls?' '+cls:'')},h('b',{lang:'ar-TN',text:ar}),fr?h('i',{text:enLabel(fr)}):null);
 const biS=s=>{const p=String(s).split('\n');return bi(p[0],p.slice(1).join(' '))};
 const T=(ar,fr)=>ar+'\n'+fr;
-const TT=(ar,fr)=>ar+' · '+fr;
+const TT=(ar,fr)=>ar+' · '+enLabel(fr);
 let toastT;
 function toast(m,ms=3200){const t=$('#toast');t.replaceChildren(biS(m));t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
 function lum(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return(0.299*r+0.587*g+0.114*b)/255}
@@ -370,9 +372,27 @@ function defaultConfig(){
   else t.phrases=D[dk].map(p=>({id:p[0],ar:p[1],lat:p[2],fr:p[3],icon:p[4]}));
   return t});
  return{v:1,themes,family:FAM_DEF.map(([ar,lat,fr,icon])=>({id:uid(),ar,lat,fr,icon})),
-  s:{cols:3,rows:4,auto:true,ts:1,dark:false,hc:false,lat:true,fr:true,rate:0.85,voice:'',debounce:350,dwell:false,dwellMs:1200,scan:false,scanAuto:true,scanMs:1500,code:''}}}
+  s:{cols:3,rows:4,auto:true,ts:1,dark:false,hc:false,lat:true,fr:true,enLabels:false,rate:0.85,voice:'',debounce:350,dwell:false,dwellMs:1200,scan:false,scanAuto:true,scanMs:1500,code:''}}}
 const SUGG={morning:['f_break','u_med','u_wc','c_wash'],noon:['f_lunch','f_water','u_wc','a_prayer'],after:['f_tea','a_tv','a_walk','f_water'],eve:['f_dinner','u_med','c_blanket','u_sleep'],night:['u_sleep','f_water','u_pain','u_help']};
 function period(){const H=new Date().getHours();return H>=5&&H<11?['morning','الصباح','Matin']:H<15&&H>=11?['noon','الظهر','Midi']:H>=15&&H<19?['after','العشيّة','Après-midi']:H>=19&&H<23?['eve','الليل','Soir']:['night','نصّ الليل','Nuit']}
+
+
+/* Optional English companion labels. Speech, stored phrases and default Arabic/French mode are unchanged. */
+const EN_PRESET={"urgent":["I am in a lot of pain","I need to use the toilet","I need my medication","I feel like vomiting","I am thirsty","I am hungry","I am cold","I am very hot","Please help me","I cannot breathe well","I do not feel well","Call the doctor now","I want to sleep","I feel dizzy"],"food":["I want some water","I want coffee","I want tea","I want milk","I want juice","I want breakfast","I want lunch","I want dinner","I want bread","I want some fruit","I want soup","I am full, thank you","I do not want to eat now","The food is cold"],"emotions":["I am fine","I am not well","I feel sad","I am afraid","I am very tired","I am happy","I am worried","I feel lonely","I am angry","Thank God","I want to be alone for a while","I want someone to stay with me","I cannot sleep"],"familyG":["Thank you for visiting","How are the children?","What is the news?"],"comfort":["I want to change position","I want to sit down","I want to lie down","I want to take a shower","Raise my head a little","Turn on the light","Turn off the light","I want a blanket","Remove my blanket","Give me my glasses","Give me my medication","I want to see the doctor","Call the nurse","I want to wash my face","I want a pillow","Open the window"],"activities":["I want to watch television","Turn off the television","I want to listen to the radio","I want to listen to the Quran","I want to pray","Help me perform ablution","I want to go for a walk","I want some fresh air","Give me my phone","I want to make a call","I want to read","I want to listen to music","I want to rest","I want to look at photos"],"quick":["I do not know","Later","Repeat","Thank you","Wait","Slowly","What?","Why?","I did not understand","Okay","I do not want to","A little","A lot","Come","Sorry"],"greet":["Hello","Good morning","Good evening","Peace be upon you","Are you well? How are you?","I am well, thank God","Please sit down","Welcome","God bless you","Thank you / Well done","Good night","Have a good day","Goodbye"]};
+const EN_LABELS=new Map(Object.entries({"Douleur":"Pain","Urgent / Besoins":"Urgent / Needs","Manger & boire":"Food & drink","Émotions / état":"Feelings / wellbeing","Famille":"Family","Confort & soins":"Comfort & care","Activités":"Activities","Réponses rapides":"Quick replies","Salutations":"Greetings","Retour":"Back","Accueil":"Home","Oui":"Yes","Non":"No","OUI":"YES","NON":"NO","Urgence":"Emergency","Journal":"History","Mode aidant":"Caregiver mode","Question d’un proche":"Caregiver question","Un proche pose une question":"Caregiver asks a question","Construire une phrase":"Build a sentence","Dire":"Speak","Voix active":"Active voice","Maintenant":"Now","Matin":"Morning","Midi":"Midday","Après-midi":"Afternoon","Soir":"Evening","Nuit":"Night","Maman":"Mum","Papa":"Dad","Mon fils":"My son","Ma fille":"My daughter","Mon frère":"My brother","Ma sœur":"My sister","Tête":"Head","Visage":"Face","Yeux":"Eyes","Oreilles":"Ears","Dents":"Teeth","Bouche":"Mouth","Mâchoire":"Jaw","Cou":"Neck","Gorge":"Throat","Épaule":"Shoulder","Poitrine":"Chest","Cœur":"Heart","Poumons":"Lungs","Estomac":"Stomach","Ventre":"Abdomen","Côté (flanc)":"Side","Dos":"Back","Bras":"Arm","Main":"Hand","Genou":"Knee","Jambe":"Leg","Jambes":"Legs","Pied":"Foot","Torse":"Torso","Touchez la partie du visage qui fait mal":"Tap the part of the face that hurts","Touchez la partie du torse qui fait mal":"Tap the part of the torso that hurts","Touchez la zone qui fait mal":"Tap the area that hurts","Retourner":"Turn over","Retour au corps":"Back to body","Changer de zone":"Change area","Je n’arrive pas à respirer":"I cannot breathe","J’ai la tête qui tourne":"I feel dizzy","Afficher la traduction française":"Show French translations","Affichage":"Display","Afficher la translittération (arabizi)":"Show transliteration (Arabizi)","Mode sombre":"Dark mode","Taille du texte":"Text size","Colonnes (2 à 5)":"Columns (2 to 5)","Lignes (2 à 4)":"Rows (2 to 4)","Contraste élevé (noir/blanc/jaune)":"High contrast (black/white/yellow)","Adapter en mode paysage (colonnes ↔ lignes)":"Adapt to landscape (columns ↔ rows)","Touchez des tuiles pour construire la phrase…":"Tap tiles to build a sentence…","Mode aidant (appui long 2 s)":"Caregiver mode (hold 2 seconds)","Mode aidant (appui long 2 secondes)":"Caregiver mode (hold 2 seconds)"}));
+for (const [group,translations] of Object.entries(EN_PRESET)) {
+ const items=D[group]; if(items.length!==translations.length) throw new Error('English label count mismatch: '+group);
+ items.forEach((item,i)=>EN_LABELS.set(item[3],translations[i]));
+}
+const EN_BODY={'à la tête':'my head','aux yeux':'my eyes','aux oreilles':'my ears','aux dents':'my teeth','à la bouche':'my mouth','à la mâchoire':'my jaw','au cou':'my neck','à la gorge':'my throat','à l’épaule':'my shoulder','à la poitrine':'my chest','au cœur':'my heart','aux poumons':'my lungs','à l’estomac':'my stomach','au ventre':'my abdomen','au flanc':'my side','au dos':'my back','au bras':'my arm','à la main':'my hand','au genou':'my knee','à la jambe':'my leg','au pied':'my foot','aux jambes':'my legs'};
+const EN_INTENSITY={', un peu':' (slight)', '':'', ', beaucoup':' (a lot)', ', très très fort':' (very severe)', ', très très fort, je ne supporte plus':' (unbearable)'};
+function enLabel(fr){
+ if(!fr||!cfg.s.enLabels)return fr;
+ if(EN_LABELS.has(fr))return EN_LABELS.get(fr);
+ if(fr.endsWith(' – quelle intensité ?'))return (EN_LABELS.get(fr.slice(0,-' – quelle intensité ?'.length))||fr.slice(0,-' – quelle intensité ?'.length))+' – how intense?';
+ if(fr.startsWith('J’ai mal ')){let text=fr.slice('J’ai mal '.length);for(const [zone,body] of Object.entries(EN_BODY)){if(text===zone||text.startsWith(zone+', ')){let intensity=text.slice(zone.length);if(Object.prototype.hasOwnProperty.call(EN_INTENSITY,intensity))return 'I have pain in '+body+EN_INTENSITY[intensity];}}}
+ return fr;
+}
 
 /* ===================== État ===================== */
 let cfg=defaultConfig();
@@ -527,7 +547,7 @@ function cgEleven(p){
 
 /* ===================== Actions patient ===================== */
 let saidT;
-function showSaid(ar,fr){let s=$('#said');if(!s){s=h('div',{id:'said'});$('#main').append(s)}else if(!s.isConnected)$('#main').append(s);s.replaceChildren(h('div',{class:'a',text:ar}),h('div',{class:'f',text:fr||''}));requestAnimationFrame(()=>s.classList.add('show'));clearTimeout(saidT);saidT=setTimeout(()=>s.classList.remove('show'),3000)}
+function showSaid(ar,fr){let s=$('#said');if(!s){s=h('div',{id:'said'});$('#main').append(s)}else if(!s.isConnected)$('#main').append(s);s.replaceChildren(h('div',{class:'a',text:ar}),h('div',{class:'f',text:enLabel(fr)||''}));requestAnimationFrame(()=>s.classList.add('show'));clearTimeout(saidT);saidT=setTimeout(()=>s.classList.remove('show'),3000)}
 function say(p,type){ // p: {key,ar,fr}
  if(S.build&&type!=='yn'){S.sent.push({key:p.key,ar:p.ar,fr:p.fr,seq:p.seq});drawBot();return}
  showSaid(p.ar,p.fr);addLog({k:type||'phrase',ar:p.ar,fr:p.fr});speak([p]);
@@ -567,7 +587,7 @@ function goBack(){if(S.view==='pain'){if(S.zone){S.zone=null;render();return}if(
 function getTheme(id){return cfg.themes.find(t=>t.id===id)}
 
 /* ===================== Rendu ===================== */
-function applySettings(){const s=cfg.s,b=document.body;b.classList.toggle('dark',!!s.dark);b.classList.toggle('hc',!!s.hc);b.classList.toggle('nolat',!s.lat);b.classList.toggle('nofr',!s.fr);document.documentElement.style.setProperty('--ts',s.ts);document.documentElement.style.setProperty('--dwms',s.dwellMs+'ms');$('meta[name=theme-color]').content=s.dark||s.hc?'#000':'#1b5e57'}
+function applySettings(){const s=cfg.s,b=document.body;b.classList.toggle('dark',!!s.dark);b.classList.toggle('hc',!!s.hc);b.classList.toggle('nolat',!s.lat);b.classList.toggle('nofr',!s.fr&&!s.enLabels);b.classList.toggle('en-labels',!!s.enLabels);document.documentElement.style.setProperty('--ts',s.ts);document.documentElement.style.setProperty('--dwms',s.dwellMs+'ms');$('meta[name=theme-color]').content=s.dark||s.hc?'#000':'#1b5e57'}
 function ibtn(txt,title,fn,cls){const b=h('button',{class:'ib '+(cls||''),title,'aria-label':title},txt);b.addEventListener('click',e=>{e.preventDefault();fn(b)});return b}
 function drawHdr(){
  const hd=$('#hdr');hd.replaceChildren();
@@ -579,7 +599,7 @@ function drawHdr(){
   hd.append(ibtn('🧩',TT('ركّب جملة','Construire une phrase'),()=>{S.build=!S.build;if(!S.build)S.sent=[];drawHdr();drawBot()},S.build?'on':''));
   hd.append(ibtn('💬',TT('واحد قريب يسأل','Un proche pose une question'),()=>go('ask',{ask:null})));
   hd.append(ibtn('📋',TT('السجلّ','Journal'),()=>go('log')));
-  hd.append(ibtn('نجدة',TT('نجدة','Urgence'),startSOS,'sos'));
+  hd.append(ibtn(cfg.s.enLabels?'SOS':'نجدة',TT('نجدة','Urgence'),startSOS,'sos'));
  }
  const g=h('button',{class:'ib',title:TT('وضع المرافق (دوّس ثانيتين)','Mode aidant (appui long 2 s)'),'aria-label':TT('وضع المرافق (دوّس ثانيتين)','Mode aidant (appui long 2 secondes)')},S.view==='cg'?'✓':'⚙️');
  if(S.view==='cg')g.addEventListener('click',goHome);else holdBtn(g,openCaregiver);
@@ -601,8 +621,8 @@ function drawBot(){
   bot.append(h('div',{id:'sent'},chips,go1,bk,cl));
  }
  const hm=wire(h('button',{class:'hm','aria-label':TT('الدار','Accueil')},h('span',{text:'🏠'}),bi('الدار','Accueil')),goHome);hm.dataset.scan='5';
- const yes=wire(h('button',{class:'yn yes','aria-label':TT('إيه','Oui')},h('span',{class:'m',text:'✓'}),h('span',{class:'w',lang:'ar-TN',text:'إيه'})),()=>yesno(true),1);yes.dataset.scan='3';
- const no=wire(h('button',{class:'yn no','aria-label':TT('لا','Non')},h('span',{class:'m',text:'✗'}),h('span',{class:'w',lang:'ar-TN',text:'لا'})),()=>yesno(false),1);no.dataset.scan='4';
+ const yes=wire(h('button',{class:'yn yes','aria-label':TT('إيه','Oui')},h('span',{class:'m',text:'✓'}),h('span',{class:'w',lang:'ar-TN',text:'إيه'}),cfg.s.enLabels?h('span',{class:'en-yn',text:'YES'}):null),()=>yesno(true),1);yes.dataset.scan='3';
+ const no=wire(h('button',{class:'yn no','aria-label':TT('لا','Non')},h('span',{class:'m',text:'✗'}),h('span',{class:'w',lang:'ar-TN',text:'لا'}),cfg.s.enLabels?h('span',{class:'en-yn',text:'NO'}):null),()=>yesno(false),1);no.dataset.scan='4';
  bot.append(h('div',{id:'yn'},hm,yes,no));
 }
 function tile(o){ // {ar,lat,fr,icon,img,color,th,onact,num}
@@ -610,8 +630,8 @@ function tile(o){ // {ar,lat,fr,icon,img,color,th,onact,num}
  b.dataset.scan='1';
  const inner=o.img?h('div',{class:'lbl'}):b;
  if(!o.img&&o.icon)b.append(h('span',{class:'ico',text:o.icon}));
- if(o.th){if(o.ar)inner.append(h('span',{class:'ar',lang:'ar-TN',text:o.ar}));if(o.fr)inner.append(h('span',{class:'fr keep',text:o.fr}))}
- else{if(o.ar)inner.append(h('span',{class:'ar',lang:'ar-TN',text:o.ar}));if(o.lat)inner.append(h('span',{class:'lat',text:o.lat}));if(o.fr)inner.append(h('span',{class:'fr',text:o.fr}))}
+ if(o.th){if(o.ar)inner.append(h('span',{class:'ar',lang:'ar-TN',text:o.ar}));if(o.fr)inner.append(h('span',{class:'fr keep',text:enLabel(o.fr)}))}
+ else{if(o.ar)inner.append(h('span',{class:'ar',lang:'ar-TN',text:o.ar}));if(o.lat)inner.append(h('span',{class:'lat',text:o.lat}));if(o.fr)inner.append(h('span',{class:'fr',text:enLabel(o.fr)}))}
  if(o.img)b.append(inner);
  if(o.num)b.append(h('span',{class:'num',text:o.num}));
  return wire(b,o.onact,1)}
@@ -670,7 +690,7 @@ const PLV=[{e:'🙂',c:'#43a047',sfx:'شويّة',seq:['i1'],fs:', un peu'},{e:'
 const PINTRO='عندي وجيعة في';
 function pz2(z,l){const Z=PZ[z],L=l?PLV[l-1]:null;return{key:'pain2:'+z+':'+(l||0),ar:(PINTRO+' '+Z[0]+(L&&L.sfx?' '+L.sfx:'')).trim(),fr:'J’ai mal '+Z[2]+(L?L.fs:''),seq:['intro',z].concat(L?L.seq:[])}}
 const rc=(x,y,w,h,rx)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/>`;
-const pLb=(x,y,z,big,ar,fr)=>{const Z=PZ[z]||[ar,fr];return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${big?(big>1?big:20):13.5}">${ar||Z[0]}</text><text class="lf" x="${x}" y="${y+(big?17:12)}" text-anchor="middle" font-size="${big?(big>1?big*.6:12):9}">${fr||Z[1]}</text>`};
+const pLb=(x,y,z,big,ar,fr)=>{const Z=PZ[z]||[ar,fr];return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${big?(big>1?big:20):13.5}">${ar||Z[0]}</text><text class="lf" x="${x}" y="${y+(big?17:12)}" text-anchor="middle" font-size="${big?(big>1?big*.6:12):9}">${enLabel(fr||Z[1])}</text>`};
 const pG=(id,shapes,lab,nav,aria)=>`<g class="zone" data-z="${id}"${nav?` data-nav="${nav}"`:''} tabindex="0" role="button" aria-label="${aria||(PZ[id][0]+' · '+PZ[id][1])}">${shapes}${lab}</g>`;
 function pSvg(pv,back){
  const o=[];const big=pv!=='body';
@@ -851,6 +871,7 @@ function cgVoice(p){
 function cgDisplay(p){
  const s=h('div',{class:'sec'},H3(T('العرض','Affichage')));
  s.append(sel(T('عدد الأعمدة (من 2 لـ 5)','Colonnes (2 à 5)'),'cols',[2,3,4,5]),sel(T('عدد السطور (من 2 لـ 4)','Lignes (2 à 4)'),'rows',[2,3,4]),chk(T('بدّل الأعمدة والسطور كي تدور التلفون','Adapter en mode paysage (colonnes ↔ lignes)'),'auto'),rng(T('كبر الكتيبة','Taille du texte'),'ts',0.8,1.7,0.05,v=>Math.round(v*100)+' %'),chk(T('الوضع الليلي','Mode sombre'),'dark'),chk(T('تباين عالي (أسود/أبيض/أصفر)','Contraste élevé (noir/blanc/jaune)'),'hc'),chk(T('اعرض الحروف اللاتينية','Afficher la translittération (arabizi)'),'lat'),chk(T('اعرض الترجمة بالفرنسي','Afficher la traduction française'),'fr'));
+ s.append(chk(T('اعرض الترجمة بالإنقليزية','English companion labels (Tunisian speech unchanged)'),'enLabels',render));
  p.append(s);
 }
 function cgAccess(p){
@@ -915,6 +936,7 @@ async function init(){
  let c=await idbGet('kv','config');
  if(!c){try{c=JSON.parse(localStorage.getItem('sawti_cfg')||'null')}catch(e){}}
  if(c&&c.themes){const d=defaultConfig();cfg=Object.assign(d,c);cfg.s=Object.assign(d.s,c.s||{})}
+ if(!isNative() && new URLSearchParams(location.search).get('labels')==='en')cfg.s.enLabels=true;
  logArr=(await idbGet('kv','log'))||[];askArr=(await idbGet('kv','ask'))||[];
  recKeys=new Set(await idbKeys('rec'));ttsKeys=new Set(await idbKeys('tts'));
  try{const ut=cfg.themes.find(t=>t.id==='urgent');if(ut&&ut.phrases&&!cfg.urgV3){const v=ut.phrases.find(x=>x.id==='u_vomit');if(v&&v.ar==='نحس بالغثيان'){v.ar='نحسّ بالردّان';v.lat='nhess bel raddane'}
