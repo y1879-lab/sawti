@@ -1,7 +1,11 @@
 {
   "appId": "tn.sawti.app",
-  "appName": "Sawti",
+  "appName": "Sawti Tunisie",
   "webDir": "www",
-  "server": { "androidScheme": "https" },
-  "android": { "allowMixedContent": false }
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
 }

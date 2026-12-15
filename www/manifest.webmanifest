@@ -1,6 +1,6 @@
 {
-  "name": "صوتي",
-  "short_name": "صوتي",
+  "name": "Sawti Tunisie – صوتي",
+  "short_name": "Sawti Tunisie",
   "description": "تطبيق باش تتكلّم بالدارجة التونسية بالصور",
   "start_url": "./index.html",
   "scope": "./",
