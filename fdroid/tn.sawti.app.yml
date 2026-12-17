@@ -7,13 +7,13 @@ Categories:
 License: GPL-3.0-or-later
 AuthorName: Yaniss KERDEL
 AuthorEmail: yaniss.kerdel@gmail.com
-SourceCode: https://github.com/y1879-lab/sawti
-IssueTracker: https://github.com/y1879-lab/sawti/issues
+SourceCode: https://github.com/YanKer-Lab/sawti
+IssueTracker: https://github.com/YanKer-Lab/sawti/issues
 
 AutoName: صوتي
 
 RepoType: git
-Repo: https://github.com/y1879-lab/sawti.git
+Repo: https://github.com/YanKer-Lab/sawti.git
 
 Builds:
   - versionName: '1.0'
